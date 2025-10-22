@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست API کافه</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .response {
+            background: #f5f5f5;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .error {
+            background: #ffe6e6;
+        }
+
+        .success {
+            background: #e6ffe6;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>تست API کافه POS</h1>
+
+    <div class="section">
+        <h2>1. تست لاگین</h2>
+        <input type="text" id="username" placeholder="نام کاربری" value="admin">
+        <input type="password" id="password" placeholder="رمز عبور" value="admin123">
+        <button onclick="login()">لاگین</button>
+        <div id="login-response" class="response"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. مشاهده منو (بدون لاگین)</h2>
+        <button onclick="getCustomerMenu()">مشاهده منوی مشتری</button>
+        <div id="menu-response" class="response"></div>
+    </div>
+
+    <div class="section">
+        <h2>3. مشاهده محصولات (نیاز به لاگین)</h2>
+        <button onclick="getProducts()">مشاهده همه محصولات</button>
+        <div id="products-response" class="response"></div>
+    </div>
+
+    <div class="section">
+        <h2>4. ایجاد سفارش</h2>
+        <button onclick="createOrder()">ایجاد سفارش جدید</button>
+        <div id="order-response" class="response"></div>
+    </div>
+
+    <script>
+        let authToken = '';
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/auth/users/login/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    authToken = data.access;
+                    document.getElementById('login-response').innerHTML =
+                        `<div class="success">لاگین موفق! کاربر: ${data.user.username} (${data.user.role})</div>`;
+                } else {
+                    document.getElementById('login-response').innerHTML =
+                        `<div class="error">خطا: ${data.error || 'نام کاربری یا رمز عبور اشتباه'}</div>`;
+                }
+            } catch (error) {
+                document.getElementById('login-response').innerHTML =
+                    `<div class="error">خطا در ارتباط: ${error.message}</div>`;
+            }
+        }
+
+        async function getCustomerMenu() {
+            try {
+                const response = await fetch('/api/menu/customer-menu/');
+                const data = await response.json();
+
+                let html = '<div class="success">منوی مشتریان:</div>';
+                data.results.forEach(item => {
+                    html += `<p>${item.name} - ${item.price} تومان (${item.category_name})</p>`;
+                });
+
+                document.getElementById('menu-response').innerHTML = html;
+            } catch (error) {
+                document.getElementById('menu-response').innerHTML =
+                    `<div class="error">خطا: ${error.message}</div>`;
+            }
+        }
+
+        async function getProducts() {
+            if (!authToken) {
+                document.getElementById('products-response').innerHTML =
+                    '<div class="error">لطفا اول لاگین کنید!</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/menu/products/', {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    let html = '<div class="success">لیست محصولات:</div>';
+                    data.results.forEach(item => {
+                        html += `<p>${item.name} - ${item.price} تومان - موجود: ${item.is_available ? 'بله' : 'خیر'}</p>`;
+                    });
+                    document.getElementById('products-response').innerHTML = html;
+                } else {
+                    document.getElementById('products-response').innerHTML =
+                        '<div class="error">خطا در دسترسی به محصولات</div>';
+                }
+            } catch (error) {
+                document.getElementById('products-response').innerHTML =
+                    `<div class="error">خطا: ${error.message}</div>`;
+            }
+        }
+
+        async function createOrder() {
+            if (!authToken) {
+                document.getElementById('order-response').innerHTML =
+                    '<div class="error">لطفا اول لاگین کنید!</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/orders/orders/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        order_type: 'dine_in',
+                        table_number: 1,
+                        notes: 'تست سفارش'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('order-response').innerHTML =
+                        `<div class="success">سفارش ایجاد شد! شماره: ${data.order_number}</div>`;
+                } else {
+                    document.getElementById('order-response').innerHTML =
+                        `<div class="error">خطا در ایجاد سفارش: ${JSON.stringify(data)}</div>`;
+                }
+            } catch (error) {
+                document.getElementById('order-response').innerHTML =
+                    `<div class="error">خطا: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+
+</html>

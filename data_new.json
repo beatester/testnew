@@ -1,0 +1,524 @@
+[
+  {
+    "model": "branches.branch",
+    "pk": 1,
+    "fields": {
+      "name": "شعبه مرکزی",
+      "address": "تهران، خیابان آزادی",
+      "phone": "02112345678",
+      "email": "",
+      "is_active": true,
+      "created_at": "2025-10-22T00:26:50.411605+00:00",
+      "updated_at": "2025-10-22T00:26:50.411652+00:00"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$bALrIIjJnOWjqSFTKkY6PM$uLkp/FXKvLGH8jFj4feU+B+CDfwagiAjIG0LuVFUKAk=",
+      "last_login": "2025-10-21T23:53:58+00:00",
+      "is_superuser": true,
+      "username": "suadmin",
+      "first_name": "",
+      "last_name": "",
+      "email": "killed.candle@gmail.com",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2025-10-21T23:53:25+00:00",
+      "role": "superadmin",
+      "phone": "",
+      "branch": null,
+      "birth_date": null,
+      "address": "",
+      "loyalty_points": 0,
+      "is_phone_verified": false,
+      "is_email_verified": false,
+      "created_at": "2025-10-21T23:53:26.321959+00:00",
+      "updated_at": "2025-10-22T00:03:32.070249+00:00"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$TALthEXWu3f5GJ8fM0rm22$myY9p8y0bUzzxHoQod1PloKvHNIAsUMTKP4lMvUf5ak=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "admin",
+      "first_name": "مدیر",
+      "last_name": "کل",
+      "email": "admin@cafe.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-10-22T00:27:01.503446+00:00",
+      "role": "superadmin",
+      "phone": "",
+      "branch": null,
+      "birth_date": null,
+      "address": "",
+      "loyalty_points": 0,
+      "is_phone_verified": false,
+      "is_email_verified": false,
+      "created_at": "2025-10-22T00:27:02.558538+00:00",
+      "updated_at": "2025-10-22T00:27:02.558549+00:00"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$413aRFg1kdOk3v3aupKcFc$frUklFS/8xIpc/Su1zhUU/KkscnRrxPIp8u9ssU87lw=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "manager",
+      "first_name": "مدیر",
+      "last_name": "شعبه1",
+      "email": "manager@cafe.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-10-22T00:27:23.336089+00:00",
+      "role": "branch_manager",
+      "phone": "",
+      "branch": 1,
+      "birth_date": null,
+      "address": "",
+      "loyalty_points": 0,
+      "is_phone_verified": false,
+      "is_email_verified": false,
+      "created_at": "2025-10-22T00:27:24.374903+00:00",
+      "updated_at": "2025-10-22T00:27:24.374914+00:00"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$SJz7fNOQQwYB8sv3bocGOU$zWnew3k5pli1YOHi+nkIrpcYQNjXo88Nvco19Z4hBmw=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "cashier",
+      "first_name": "صندوق",
+      "last_name": "دار",
+      "email": "cashier@cafe.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-10-22T00:27:38.336414+00:00",
+      "role": "cashier",
+      "phone": "",
+      "branch": 1,
+      "birth_date": null,
+      "address": "",
+      "loyalty_points": 0,
+      "is_phone_verified": false,
+      "is_email_verified": false,
+      "created_at": "2025-10-22T00:27:39.384491+00:00",
+      "updated_at": "2025-10-22T00:27:39.384503+00:00"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$UygzTyMbk65lwjPYmUUJLV$xVT2N4vJXWI0IxcXhqY3UIXL6Mm2H3wL/14d3d5m/kw=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "kitchen",
+      "first_name": "آشپز",
+      "last_name": "حرفه‌ای",
+      "email": "kitchen@cafe.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-10-22T00:27:48.008738+00:00",
+      "role": "kitchen_staff",
+      "phone": "",
+      "branch": 1,
+      "birth_date": null,
+      "address": "",
+      "loyalty_points": 0,
+      "is_phone_verified": false,
+      "is_email_verified": false,
+      "created_at": "2025-10-22T00:27:49.054224+00:00",
+      "updated_at": "2025-10-22T00:27:49.054238+00:00"
+    }
+  },
+  {
+    "model": "menu.category",
+    "pk": 1,
+    "fields": {
+      "name": "نوشیدنی گرم",
+      "description": "قهوه و چایی و...",
+      "image": "",
+      "is_active": true,
+      "created_at": "2025-10-22T00:33:00.596292+00:00"
+    }
+  },
+  {
+    "model": "menu.category",
+    "pk": 2,
+    "fields": {
+      "name": "نوشیدنی سرد",
+      "description": "نوشیدنی‌های خنک",
+      "image": "",
+      "is_active": true,
+      "created_at": "2025-10-22T00:33:00.608408+00:00"
+    }
+  },
+  {
+    "model": "menu.category",
+    "pk": 3,
+    "fields": {
+      "name": "غذا",
+      "description": "غذاهای اصلی",
+      "image": "",
+      "is_active": true,
+      "created_at": "2025-10-22T00:33:00.617607+00:00"
+    }
+  },
+  {
+    "model": "menu.category",
+    "pk": 4,
+    "fields": {
+      "name": "دسر",
+      "description": "شیرینی و دسر",
+      "image": "",
+      "is_active": true,
+      "created_at": "2025-10-22T00:33:00.627752+00:00"
+    }
+  },
+  {
+    "model": "menu.category",
+    "pk": 5,
+    "fields": {
+      "name": "ساندویچ",
+      "description": "ساندویچ و فست فود",
+      "image": "",
+      "is_active": true,
+      "created_at": "2025-10-22T00:33:00.636318+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 1,
+    "fields": {
+      "name": "قهوه اسپرسو",
+      "description": "قهوه کلاسیک ایتالیایی",
+      "category": 1,
+      "price": "15000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 5,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.647447+00:00",
+      "updated_at": "2025-10-22T00:33:00.647479+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 2,
+    "fields": {
+      "name": "کاپوچینو",
+      "description": "قهوه با شیر و فوم",
+      "category": 1,
+      "price": "20000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 7,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.657628+00:00",
+      "updated_at": "2025-10-22T00:33:00.657659+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 3,
+    "fields": {
+      "name": "لاته",
+      "description": "قهوه با شیر داغ",
+      "category": 1,
+      "price": "22000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 8,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.668418+00:00",
+      "updated_at": "2025-10-22T00:33:00.668445+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 4,
+    "fields": {
+      "name": "چایی سبز",
+      "description": "چایی سبز ارگانیک",
+      "category": 1,
+      "price": "12000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 3,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.678644+00:00",
+      "updated_at": "2025-10-22T00:33:00.678674+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 5,
+    "fields": {
+      "name": "هات چاکلت",
+      "description": "شکلات داغ غلیظ",
+      "category": 1,
+      "price": "18000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 5,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.687169+00:00",
+      "updated_at": "2025-10-22T00:33:00.687191+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 6,
+    "fields": {
+      "name": "نوشابه",
+      "description": "نوشابه خنک",
+      "category": 2,
+      "price": "8000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 1,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.698223+00:00",
+      "updated_at": "2025-10-22T00:33:00.698245+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 7,
+    "fields": {
+      "name": "آبمیوه طبیعی",
+      "description": "آبمیوه فصلی",
+      "category": 2,
+      "price": "15000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 3,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.709915+00:00",
+      "updated_at": "2025-10-22T00:33:00.709942+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 8,
+    "fields": {
+      "name": "آیس کافی",
+      "description": "قهوه سرد با یخ",
+      "category": 2,
+      "price": "20000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 5,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.718229+00:00",
+      "updated_at": "2025-10-22T00:33:00.718251+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 9,
+    "fields": {
+      "name": "لیموناد",
+      "description": "لیموناد تازه",
+      "category": 2,
+      "price": "12000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 2,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.727856+00:00",
+      "updated_at": "2025-10-22T00:33:00.727880+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 10,
+    "fields": {
+      "name": "پاستا",
+      "description": "پاستا با سس مخصوص",
+      "category": 3,
+      "price": "45000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 15,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.736522+00:00",
+      "updated_at": "2025-10-22T00:33:00.736543+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 11,
+    "fields": {
+      "name": "لازانیا",
+      "description": "لازانیا گوشت",
+      "category": 3,
+      "price": "55000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 20,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.748856+00:00",
+      "updated_at": "2025-10-22T00:33:00.748879+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 12,
+    "fields": {
+      "name": "برگر",
+      "description": "برگر مخصوص",
+      "category": 3,
+      "price": "35000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 12,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.758757+00:00",
+      "updated_at": "2025-10-22T00:33:00.758791+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 13,
+    "fields": {
+      "name": "سالاد سزار",
+      "description": "سالاد با سس سزار",
+      "category": 3,
+      "price": "25000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 5,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.767856+00:00",
+      "updated_at": "2025-10-22T00:33:00.767879+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 14,
+    "fields": {
+      "name": "کیک شکلاتی",
+      "description": "کیک شکلات خانگی",
+      "category": 4,
+      "price": "15000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 2,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.778026+00:00",
+      "updated_at": "2025-10-22T00:33:00.778050+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 15,
+    "fields": {
+      "name": "بستنی",
+      "description": "بستنی وانیلی",
+      "category": 4,
+      "price": "10000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 1,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.786897+00:00",
+      "updated_at": "2025-10-22T00:33:00.786921+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 16,
+    "fields": {
+      "name": "کرپ",
+      "description": "کرپ با شکلات",
+      "category": 4,
+      "price": "18000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 5,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.796559+00:00",
+      "updated_at": "2025-10-22T00:33:00.796582+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 17,
+    "fields": {
+      "name": "ساندویچ مرغ",
+      "description": "ساندویچ مرغ گریل",
+      "category": 5,
+      "price": "28000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 8,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.805327+00:00",
+      "updated_at": "2025-10-22T00:33:00.805351+00:00"
+    }
+  },
+  {
+    "model": "menu.product",
+    "pk": 18,
+    "fields": {
+      "name": "ساندویچ تنوری",
+      "description": "ساندویچ گوشت تنوری",
+      "category": 5,
+      "price": "32000.00",
+      "image": "",
+      "is_available": true,
+      "preparation_time": 10,
+      "stock_quantity": 0,
+      "allow_cashier_stock_update": false,
+      "low_stock_threshold": 5,
+      "created_at": "2025-10-22T00:33:00.814936+00:00",
+      "updated_at": "2025-10-22T00:33:00.814958+00:00"
+    }
+  }
+]
